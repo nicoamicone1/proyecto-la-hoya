@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Verde bosque — color primario institucional */
+  --color-pine-50: #f2f6f0;
+  --color-pine-100: #e0eadb;
+  --color-pine-200: #c2d5ba;
+  --color-pine-300: #9bba90;
+  --color-pine-400: #729c66;
+  --color-pine-500: #548049;
+  --color-pine-600: #406637;
+  --color-pine-700: #33512d;
+  --color-pine-800: #2b4227;
+  --color-pine-900: #223420;
+  --color-pine-950: #131f12;
+
+  /* Arena — fondos cálidos */
+  --color-sand-50: #faf8f2;
+  --color-sand-100: #f4f0e4;
+  --color-sand-200: #e8e0cb;
+  --color-sand-300: #d8cba9;
+
+  /* Terracota — acento de acción (donar) */
+  --color-clay-50: #fdf5ef;
+  --color-clay-100: #fae7d8;
+  --color-clay-200: #f4cbaa;
+  --color-clay-300: #eca877;
+  --color-clay-400: #e2814a;
+  --color-clay-500: #d96a2f;
+  --color-clay-600: #c85424;
+  --color-clay-700: #a64120;
+  --color-clay-800: #853520;
+  --color-clay-900: #6c2e1d;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sand-50);
+  color: var(--color-pine-950);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-pine-200);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+  }
+  .reveal.is-visible {
+    animation: none;
+  }
 }

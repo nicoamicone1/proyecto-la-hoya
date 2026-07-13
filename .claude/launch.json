@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "la-hoya-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "C:\\Users\\nicoa\\Desktop\\Nico\\proyecto-la-hoya\\web",
+      "port": 3000
+    }
+  ]
+}

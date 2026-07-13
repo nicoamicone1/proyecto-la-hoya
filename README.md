@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Hoya — Plataforma web (MVP visual)
 
-## Getting Started
+Plataforma de corresponsabilidad ciudadana del Ecoparque La Hoya (Yerba Buena, Tucumán).
+MVP visual completo con datos simulados — el plan general vive en [`../PLAN.md`](../PLAN.md).
 
-First, run the development server:
+## Correr en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rutas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Ruta | Contenido |
+|---|---|
+| `/` | Home — hero, 3 ejes, formas de participar, convocatorias activas, confianza, avances |
+| `/proyecto` | Slider hoy/mañana, premisas, componentes del parque, etapas |
+| `/participa` | Hub: catálogo simbólico, apadrinamiento, empresas, voluntariado |
+| `/donar` | Wizard de donación en 4 pasos (transferencia + código de referencia) |
+| `/avances` | El fondo, línea de tiempo de obra, reportes, FAQ |
+| `/aliados` | Instituciones, empresas, organizaciones, historias |
+| `/contacto` | Formulario simple (acepta `?motivo=` para preseleccionar) |
+| `/mi-aporte/[codigo]` | Página privada por link directo — demo: `/mi-aporte/LH-2026-00341` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Dónde está cada cosa
 
-## Learn More
+- **Datos simulados**: `src/data/mock.ts` — convocatorias, catálogo, áreas, hitos, aliados, FAQ.
+  Los tipos en `src/data/types.ts` son el contrato para la futura base (Supabase, Fase 2).
+- **Componentes**: `src/components/` — Header (con botón Donar fijo), ProgressBar animada,
+  ConvocatoriaCard, BeforeAfter, ParkScene (ilustración placeholder).
+- **Design tokens**: `src/app/globals.css` — paleta `pine` (verde), `sand` (arena), `clay` (terracota);
+  tipografías Fraunces (display) + Inter (texto).
 
-To learn more about Next.js, take a look at the following resources:
+## Qué es demo y qué es real
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Todo lo visual es real. Es simulado: los montos y porcentajes, los datos bancarios,
+el envío de formularios, la generación del código de referencia y los PDFs de reportes.
+En Fase 2 cada módulo de `src/data/` se reemplaza por queries a Supabase sin tocar componentes.
